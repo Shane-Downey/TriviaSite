@@ -36,7 +36,7 @@ export type Reveal = {
 }
 
 export const REVEAL_MS = 4000
-export const LETTERS = ['A', 'B', 'C', 'D']
+export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 export const BASE_POINTS = 100
 export const MAX_SPEED_BONUS = 100
 export const ROUND_OPTIONS = [5, 10, 15, 20]
@@ -57,11 +57,11 @@ const BOT_NAMES = [
   'BrainyBeans',
 ]
 
-/** a/b/c/d (any case), optionally with a "!" prefix, or 1-4. Returns the option index. */
+/** a-f (any case), optionally with a "!" prefix, or 1-6. Returns the option index. */
 export function parseAnswer(text: string): number | null {
-  const m = /^!?([a-d1-4])$/.exec(text.trim().toLowerCase())
+  const m = /^!?([a-f1-6])$/.exec(text.trim().toLowerCase())
   if (!m) return null
-  const idx = 'abcd'.indexOf(m[1])
+  const idx = 'abcdef'.indexOf(m[1])
   return idx >= 0 ? idx : Number(m[1]) - 1
 }
 

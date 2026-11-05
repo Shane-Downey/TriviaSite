@@ -96,12 +96,12 @@ export function Quiz({
     return () => window.clearInterval(id)
   }, [index, locked, duration])
 
-  // Number keys 1-4 pick an answer.
+  // Number keys 1-6 pick an answer.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const n = Number(e.key)
-      if (n >= 1 && n <= 4) answerRef.current(n - 1)
+      if (n >= 1 && n <= 6) answerRef.current(n - 1)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
