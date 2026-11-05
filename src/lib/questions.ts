@@ -1,27 +1,9 @@
-import type { CategoryId } from './categories'
+import type { CategoryId, CategorySelection } from './categories'
 
 // [question, correct answer, [three wrong answers]]
 type Raw = [string, string, [string, string, string]]
 
 const BANK: Record<CategoryId, Raw[]> = {
-  general: [
-    ['How many continents are there on Earth?', 'Seven', ['Five', 'Six', 'Eight']],
-    ['Which planet is known as the Red Planet?', 'Mars', ['Venus', 'Jupiter', 'Mercury']],
-    ['What is the largest ocean on Earth?', 'Pacific Ocean', ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean']],
-    ['How many colors are in a traditional rainbow?', 'Seven', ['Five', 'Six', 'Eight']],
-    ['What is the main language spoken in Brazil?', 'Portuguese', ['Spanish', 'English', 'Italian']],
-    ['Which animal is the tallest in the world?', 'Giraffe', ['Elephant', 'Ostrich', 'Camel']],
-    ['What is the hardest natural substance on Earth?', 'Diamond', ['Quartz', 'Granite', 'Iron']],
-    ['How many minutes are there in one day?', '1,440', ['1,240', '1,600', '2,400']],
-    ['Which metal is liquid at normal room temperature?', 'Mercury', ['Lead', 'Copper', 'Silver']],
-    ['Which is the only mammal that can truly fly?', 'Bat', ['Flying squirrel', 'Sugar glider', 'Colugo']],
-    ['What do bees collect from flowers to make honey?', 'Nectar', ['Sap', 'Water', 'Resin']],
-    ['How many strings does a standard violin have?', 'Four', ['Three', 'Five', 'Six']],
-    ['What is the currency of Japan?', 'Yen', ['Won', 'Yuan', 'Ringgit']],
-    ['How many sides does a hexagon have?', 'Six', ['Five', 'Seven', 'Eight']],
-    ['Which fruit is the main ingredient of guacamole?', 'Avocado', ['Mango', 'Lime', 'Papaya']],
-    ['What is the smallest prime number?', '2', ['0', '1', '3']],
-  ],
   science: [
     ['What is the chemical formula for water?', 'H2O', ['CO2', 'HO2', 'O2H']],
     ['Which gas do plants absorb for photosynthesis?', 'Carbon dioxide', ['Oxygen', 'Nitrogen', 'Hydrogen']],
@@ -146,8 +128,9 @@ function toQuestion([prompt, correct, wrong]: Raw, rng: Rng = Math.random): Ques
 }
 
 /** Draws a fresh set of questions, each with shuffled options. */
-export function buildQuiz(id: CategoryId): Question[] {
-  return shuffle(BANK[id])
+export function buildQuiz(id: CategorySelection): Question[] {
+  const pool = id === 'all' ? Object.values(BANK).flat() : BANK[id]
+  return shuffle(pool)
     .slice(0, QUESTIONS_PER_QUIZ)
     .map((raw) => toQuestion(raw))
 }
@@ -170,7 +153,7 @@ export function buildDailyQuiz(rng: Rng, count = 5): Question[] {
  * A stream of questions that never repeats until every question in the pool has
  * been used, then reshuffles (avoiding an immediate repeat across the seam).
  */
-export function createQuestionSource(category: CategoryId | 'all') {
+export function createQuestionSource(category: CategorySelection) {
   const pool: Raw[] =
     category === 'all' ? (Object.keys(BANK) as CategoryId[]).flatMap((id) => BANK[id]) : BANK[category]
   let queue: Raw[] = []
@@ -198,7 +181,7 @@ export function createQuestionSource(category: CategoryId | 'all') {
   }
 }
 
-export function poolSize(category: CategoryId | 'all') {
+export function poolSize(category: CategorySelection) {
   return category === 'all'
     ? (Object.keys(BANK) as CategoryId[]).reduce((n, id) => n + BANK[id].length, 0)
     : BANK[category].length

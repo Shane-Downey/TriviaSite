@@ -10,7 +10,7 @@ import {
   Timer,
   Trophy,
 } from 'lucide-react'
-import { CATEGORIES } from '#/lib/categories'
+import { PLAY_CATEGORIES } from '#/lib/categories'
 import { QUESTIONS_PER_QUIZ } from '#/lib/questions'
 import { useHighScores } from '#/lib/storage'
 
@@ -100,7 +100,7 @@ function Home() {
             </Link>
           </div>
           <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0" aria-label="Categories">
-            {CATEGORIES.map((c) => (
+            {PLAY_CATEGORIES.map((c) => (
               <li key={c.id}>
                 <Link to="/play" search={{ category: c.id }} className="chip hover:border-ink">
                   <c.icon size={16} aria-hidden="true" />
@@ -180,7 +180,7 @@ function Home() {
           </h2>
           <p className="mt-2 max-w-xl text-muted">Six categories, more than 15 questions each. Your best score is saved on each card.</p>
           <ul className="m-0 mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORIES.map((c) => (
+            {PLAY_CATEGORIES.map((c) => (
               <li key={c.id}>
                 <Link
                   to="/play"

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ArrowRight, Timer, Trophy } from 'lucide-react'
-import { CATEGORIES, getCategory } from '#/lib/categories'
+import { PLAY_CATEGORIES, getCategory } from '#/lib/categories'
 import type { Category } from '#/lib/categories'
 import { QUESTIONS_PER_QUIZ, buildQuiz } from '#/lib/questions'
 import type { Question } from '#/lib/questions'
@@ -110,7 +110,7 @@ function Play() {
         {QUESTIONS_PER_QUIZ} questions, {SECONDS_PER_QUESTION} seconds each. Streaks earn bonus points.
       </p>
       <ul className="m-0 mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((c) => (
+        {PLAY_CATEGORIES.map((c) => (
           <li key={c.id}>
             <button
               type="button"
