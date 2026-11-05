@@ -4,6 +4,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import appCss from '../styles.css?url'
 import { SiteFooter, SiteHeader } from '#/components/SiteChrome'
+import { AuthProvider } from '#/lib/auth'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -53,19 +54,21 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-card focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
-        >
-          Skip to content
-        </a>
-        <div className="flex min-h-dvh flex-col">
-          {!bare && <SiteHeader />}
-          <main id="main" tabIndex={-1} className="flex-1 outline-none">
-            {children}
-          </main>
-          {!bare && <SiteFooter />}
-        </div>
+        <AuthProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-card focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
+          >
+            Skip to content
+          </a>
+          <div className="flex min-h-dvh flex-col">
+            {!bare && <SiteHeader />}
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+            {!bare && <SiteFooter />}
+          </div>
+        </AuthProvider>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

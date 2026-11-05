@@ -6,6 +6,7 @@ import type { Category } from '#/lib/categories'
 import { QUESTIONS_PER_QUIZ, buildQuiz } from '#/lib/questions'
 import type { Question } from '#/lib/questions'
 import { saveScore, track, useHighScores } from '#/lib/storage'
+import { useAuth } from '#/lib/auth'
 import { Quiz, SECONDS_PER_QUESTION } from '#/components/Quiz'
 import type { QuizResult } from '#/components/Quiz'
 import { Results } from '#/components/Results'
@@ -37,6 +38,7 @@ type Game =
 function Play() {
   const { category: categoryParam } = Route.useSearch()
   const navigate = useNavigate()
+  const { client, user } = useAuth()
   const scores = useHighScores()
   const [game, setGame] = useState<Game>({ phase: 'choose' })
   const handledParam = useRef(false)
@@ -59,8 +61,8 @@ function Play() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  function finish(category: Category, result: QuizResult) {
-    const { best, isNewBest } = saveScore(category.id, result.score)
+  async function finish(category: Category, result: QuizResult) {
+    const { best, isNewBest } = await saveScore(category.id, result.score, client, user?.id)
     track('quiz_completed', {
       category: category.id,
       category_name: category.name,

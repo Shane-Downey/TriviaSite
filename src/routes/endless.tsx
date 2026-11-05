@@ -8,6 +8,7 @@ import type { CategoryId } from '#/lib/categories'
 import { createQuestionSource } from '#/lib/questions'
 import type { Question } from '#/lib/questions'
 import { saveScore, track, useHighScores } from '#/lib/storage'
+import { useAuth } from '#/lib/auth'
 
 const TITLE = 'Endless Mode: myBusiness Trivia'
 const DESCRIPTION =
@@ -43,6 +44,7 @@ type Game =
   | { phase: 'over'; choice: Choice; label: string; result: QuizResult; best: number; isNewBest: boolean }
 
 function Endless() {
+  const { client, user } = useAuth()
   const scores = useHighScores()
   const [choice, setChoice] = useState<Choice>('all')
   const [game, setGame] = useState<Game>({ phase: 'setup' })
@@ -63,8 +65,8 @@ function Endless() {
     window.scrollTo({ top: 0 })
   }
 
-  function finish(g: Extract<Game, { phase: 'playing' }>, result: QuizResult) {
-    const { best, isNewBest } = saveScore(BEST_KEY, result.score)
+  async function finish(g: Extract<Game, { phase: 'playing' }>, result: QuizResult) {
+    const { best, isNewBest } = await saveScore(BEST_KEY, result.score, client, user?.id)
     track('endless_completed', {
       category: g.choice,
       score: result.score,

@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Sparkles } from 'lucide-react'
 
 const navClass =
-  'inline-flex min-h-11 items-center rounded-card px-2.5 font-display text-base font-bold text-ink no-underline hover:bg-line sm:px-4 sm:text-lg'
+  'inline-flex min-h-11 items-center justify-center rounded-card px-2.5 font-display text-base font-bold text-ink no-underline hover:bg-line sm:px-4 sm:text-lg'
 
 const NAV = [
   { to: '/', label: 'Home' },
@@ -10,6 +10,7 @@ const NAV = [
   { to: '/daily', label: 'Daily' },
   { to: '/endless', label: 'Endless' },
   { to: '/stream', label: 'Stream' },
+  { to: '/account', label: 'Account' },
 ] as const
 
 export function SiteHeader() {
@@ -22,7 +23,7 @@ export function SiteHeader() {
           </span>
           <span className="font-display text-xl font-extrabold text-ink">myBusiness Trivia</span>
         </Link>
-        <nav aria-label="Main" className="flex w-full items-center justify-between sm:w-auto sm:gap-0.5">
+        <nav aria-label="Main" className="grid w-full grid-cols-3 gap-1 sm:flex sm:w-auto sm:gap-0.5">
           {NAV.map((item) => (
             <Link
               key={item.to}

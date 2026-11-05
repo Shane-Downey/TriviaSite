@@ -43,6 +43,17 @@ For production env vars, run `wrangler secret put MY_VAR` for each secret listed
 
 KV, D1, R2, and Durable Object bindings are configured in `wrangler.jsonc` — see https://developers.cloudflare.com/workers/wrangler/configuration/.
 
+## Accounts and cloud high scores
+
+Accounts use Supabase email/password authentication. Guest play remains available and keeps scores on the current device. When a player signs in, their local category and endless-mode bests are merged into their account.
+
+1. Create a Supabase project and copy its project URL and public anon key into a local `.env` file using `.env.example` as a template.
+2. Run the SQL in `supabase/schema.sql` in the Supabase SQL Editor. The table policies restrict score access to the signed-in owner.
+3. Set the Supabase Authentication site URL and allowed redirect URLs to the deployed app URL.
+4. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the production build environment, then redeploy. These are public client values; never expose a service-role key in the app.
+
+Daily attempts and streaks are still stored on the current device. Whop purchase management will require a later account-linking integration.
+
 
 
 ## Routing
