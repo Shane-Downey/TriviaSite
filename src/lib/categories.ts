@@ -2,22 +2,22 @@ import { Brain, Clapperboard, FlaskConical, Globe, Landmark, Trophy } from 'luci
 import type { LucideIcon } from 'lucide-react'
 
 export type CategoryId =
-  | 'general'
   | 'science'
   | 'history'
   | 'geography'
   | 'movies-tv'
   | 'sports'
 
+export type CategorySelection = CategoryId | 'all'
+
 export type Category = {
-  id: CategoryId
+  id: CategorySelection
   name: string
   blurb: string
   icon: LucideIcon
 }
 
 export const CATEGORIES: Category[] = [
-  { id: 'general', name: 'General Knowledge', blurb: 'A bit of everything, from animals to everyday facts.', icon: Brain },
   { id: 'science', name: 'Science', blurb: 'Atoms, planets, cells and the laws that run them.', icon: FlaskConical },
   { id: 'history', name: 'History', blurb: 'Empires, revolutions and the moments that changed the world.', icon: Landmark },
   { id: 'geography', name: 'Geography', blurb: 'Capitals, rivers, mountains and far-off places.', icon: Globe },
@@ -25,6 +25,11 @@ export const CATEGORIES: Category[] = [
   { id: 'sports', name: 'Sports', blurb: 'Rules, records and the athletes behind them.', icon: Trophy },
 ]
 
+export const PLAY_CATEGORIES: Category[] = [
+  { id: 'all', name: 'All Categories', blurb: 'A mixed draw from every topic.', icon: Brain },
+  ...CATEGORIES,
+]
+
 export function getCategory(id: string | undefined): Category | undefined {
-  return CATEGORIES.find((c) => c.id === id)
+  return PLAY_CATEGORIES.find((c) => c.id === id)
 }
