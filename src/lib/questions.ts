@@ -4,7 +4,7 @@ import type { CategoryId, CategorySelection } from './categories'
 type Raw = [string, string, [string, string, string, string, string]]
 
 const BANK: Record<CategoryId, Raw[]> = {
-  science: [
+  'science': [
     ['What is the chemical formula for water?', 'H2O', ['CO2', 'HO2', 'O2H', 'HO3', 'H2O2']],
     ['Which gas do plants absorb for photosynthesis?', 'Carbon dioxide', ['Oxygen', 'Nitrogen', 'Hydrogen', 'Methane', 'Carbon Monoxide']],
     ['Which planet is closest to the Sun?', 'Mercury', ['Venus', 'Earth', 'Mars', 'Saturn', 'Ceres']],
@@ -18,11 +18,18 @@ const BANK: Record<CategoryId, Raw[]> = {
     ['What is the scientific study of earthquakes called?', 'Seismology', ['Meteorology', 'Ecology', 'Astronomy', 'Ecography', 'Fissiology']],
     ['Which planet is best known for its bright rings?', 'Saturn', ['Mars', 'Mercury', 'Venus', 'Makemake', 'Neptune']],
     ['What is the chemical symbol for gold?', 'Au', ['Ag', 'Gd', 'Go', 'W', 'A']],
-    ['What kind of animal is a dolphin?', 'Mammal', ['Fish', 'Reptile', 'Amphibian', 'Monotreme', 'Marsupial']],
+    ['What kind of animal is a dolphin?', 'Mammal', ['Fish', 'Reptile', 'Amphibian', 'Dinosaur', 'Marsupial']],
     ['Which organ produces insulin?', 'Pancreas', ['Liver', 'Kidney', 'Stomach', 'Appendix', 'Duodenum']],
     ['What is the most abundant gas in Earth\'s atmosphere?', 'Nitrogen', ['Oxygen', 'Carbon dioxide', 'Argon', 'Water Vapour', 'Hydrogen']],
+    ['How many elements are on the periodic table?', '118', ['100', '132', '97', '64', '213']],
+    ['What is the nearest star to the Sun?', 'Proxima Centauri', ['Alpha Centauri', 'TON 618', 'Betelgeuse', 'Sirius', 'Sol']],
+    ['What element are diamonds made of?', 'Carbon', ['Krypton', 'Calcium', 'Iridium', 'Gallium', 'Darmstadtium']],
+    ['How many chromosomes does a potato have?', '48', ['32', '94', '12', '56', '77']],
+
+    //20
+    //['What is the question?', 'Correct Answer', ['Wrong Answer 1', 'Wrong Answer 2', 'Wrong Answer 3', 'Wrong Answer 4', 'Wrong Answer 5']],
   ],
-  history: [
+  'history': [
     ['Who was the first President of the United States?', 'George Washington', ['Thomas Jefferson', 'Abraham Lincoln', 'John Adams', 'Douglas Hyde', 'Aaron Burr']],
     ['Which ancient civilization built the pyramids at Giza?', 'Ancient Egyptians', ['Romans', 'Greeks', 'Persians', 'Ottomans', 'Meroitic']],
     ['In which year did World War II end?', '1945', ['1939', '1918', '1950', '1952', '1887']],
@@ -40,8 +47,14 @@ const BANK: Record<CategoryId, Raw[]> = {
     ['Who led India\'s independence movement with nonviolent protest?', 'Mahatma Gandhi', ['Nelson Mandela', 'Martin Luther King Jr.', 'Ho Chi Minh', 'King George VI', 'Muhammad Ali Jinnah']],
     ['Which superpower dissolved in 1991, ending the Cold War?', 'The Soviet Union', ['Austria-Hungary', 'The Ottoman Empire', 'Prussia', 'Holy Roman Empire', 'United States of America']],
     ['In which year did Columbus first sail across the Atlantic?', '1492', ['1453', '1519', '1607', '1512', '1620']],
+    ['Giza\'s Great Pyramid was a tomb for which pharaoh?', 'Khufu', ['Tutankhamun', 'Khafre', 'Menkaure', 'Cleopatra', 'Djoser']],
+    ['How long ago did all non-avian dinosaurs go extinct?', '65 million years', ['132 million years', '13 million years', '1.4 billion years', '270 thousand years', '554 million years']],
+    ['What was the name of Alexander the Great\'s horse?', 'Bucephalus', ['Epona', 'Hippocampus', 'Silbannacus', 'Marengo', 'Aurelius']],
+
+    //20
+    //['What is the question?', 'Correct Answer', ['Wrong Answer 1', 'Wrong Answer 2', 'Wrong Answer 3', 'Wrong Answer 4', 'Wrong Answer 5']],
   ],
-  geography: [
+  'geography': [
     ['What is the capital of Australia?', 'Canberra', ['Sydney', 'Melbourne', 'Perth', 'Darwin', 'Batmania']],
     ['Which river flows through Cairo?', 'The Nile', ['The Congo', 'The Niger', 'The Tigris', 'The Danube', 'Tanganyika']],
     ['Which is the largest country in the world by area?', 'Russia', ['Canada', 'China', 'United States', 'Australia', 'Brazil']],
@@ -58,6 +71,13 @@ const BANK: Record<CategoryId, Raw[]> = {
     ['Which is the largest US state by area?', 'Alaska', ['Texas', 'California', 'Montana', 'Rhode Island', 'Delaware']],
     ['In which country is the city of Marrakech?', 'Morocco', ['Tunisia', 'Egypt', 'Algeria', 'Spain', 'Saudi Arabia']],
     ['Which is the world\'s highest waterfall?', 'Angel Falls', ['Niagara Falls', 'Victoria Falls', 'Iguazú Falls', 'Devil\'s Chimney', 'Olo\'upena Falls']],
+    ['What mythical creature is featured on the flag of Bhutan', 'Thunder Dragon', ['Silver Lion', 'Golden Eagle', 'Yeti', 'Water Monitor', 'Mountain Crab']],
+    ['What is the only country with a non-rectangular flag?', 'Nepal', ['Switzerland', 'Eritrea', 'Bangladesh', 'Bosnia and Herzegovina', 'Barbados']],
+    ['How far below sea level is the Challenger Deep', '11 kilometers', ['8 kilometers', '15 kilometers', '5 kilometers', '22 kilometers', '18 kilometers']],
+    ['The countries of Haiti and the Dominican Republic share what island?', 'Hispaniola', ['New Guinea', 'Tasmania', 'Tartupaluk', 'Cuba', 'Dominica']],
+
+    //20
+    //['What is the question?', 'Correct Answer', ['Wrong Answer 1', 'Wrong Answer 2', 'Wrong Answer 3', 'Wrong Answer 4', 'Wrong Answer 5']],
   ],
   'movies-tv': [
     ['Which animated film features a lion cub named Simba?', 'The Lion King', ['Bambi', 'Tarzan', 'Madagascar', 'Ferdinand', 'The Jungle Book']],
@@ -76,8 +96,15 @@ const BANK: Record<CategoryId, Raw[]> = {
     ['In Disney\'s Frozen, what is Elsa\'s sister called?', 'Anna', ['Moana', 'Rapunzel', 'Ariel', 'Olaf', 'Merida']],
     ['Who directed the 2010 film Inception?', 'Christopher Nolan', ['Denis Villeneuve', 'Quentin Tarantino', 'Martin Scorsese', 'James Cameron', 'Steven Spielberg']],
     ['Which TV series features a place called the Upside Down?', 'Stranger Things', ['Dark', 'Black Mirror', 'Westworld', 'Ghosts', 'Rick and Morty']],
+    ['How many Oscars has Tom Hanks won?', 'Two', ['One', 'None', 'Three', 'Five', 'Six']],
+    ['Who plays Captain America in the movie Captain America: Brave New World?', 'Anthony Mackie', ['Chris Evans', 'Sebastian Stan', 'Robert Downey Jr.', 'Don Cheadle', 'Edward Norton']],
+    ['Whao plays Jake Sully in James Cameron\'s Avatar?', 'Sam Worthington', ['Alan Ritchson', 'Ben Affleck', 'John Cena', 'Channing Tatum', 'Glen Powell']],
+    ['House, M.D. ran for how many seasons?', '8', ['7', '9', '10', '11', '5']],
+
+    //20
+    //['What is the question?', 'Correct Answer', ['Wrong Answer 1', 'Wrong Answer 2', 'Wrong Answer 3', 'Wrong Answer 4', 'Wrong Answer 5']],
   ],
-  sports: [
+  'sports': [
     ['How many players does a soccer team have on the pitch?', '11', ['9', '10', '12', '7', '15']],
     ['Which country hosted the 2016 Summer Olympics?', 'Brazil', ['China', 'United Kingdom', 'Japan', 'France', 'Australia']],
     ['In tennis, what is a score of zero called?', 'Love', ['Nil', 'Blank', 'Zip', 'Spare', 'Blue']],
@@ -95,6 +122,12 @@ const BANK: Record<CategoryId, Raw[]> = {
     ['Which sprinter is nicknamed “Lightning Bolt”?', 'Usain Bolt', ['Michael Phelps', 'Carl Lewis', 'Mo Farah', 'Noah Lyles', 'Oblique Seville']],
     ['How many holes are played in a full round of golf?', '18', ['9', '12', '21', '7', '15']],
     ['Which country is the birthplace of sumo wrestling?', 'Japan', ['China', 'South Korea', 'Mongolia', 'Indonesia', 'Laos']],
+    ['What is the fastest field sport in the world?', 'Hurling', ['Baseball', 'Lacrosse', 'Field Hockey', 'Polo', 'Cricket']],
+    ['The tabletop soccer game Subbuteo was created in what year?', '1946', ['1919', '1899', '1973', '2002', '2010']],
+    ['What is the highest possible score in 10 pin bowling?', '300', ['330', '450', '100', '180', '400']],
+
+    //20
+    //['What is the question?', 'Correct Answer', ['Wrong Answer 1', 'Wrong Answer 2', 'Wrong Answer 3', 'Wrong Answer 4', 'Wrong Answer 5']],
   ],
 }
 
